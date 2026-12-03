@@ -22,10 +22,6 @@ Reads Bangladeshi mobile numbers from paper, screens or photos with your phone c
 
 - Images are never stored; with AI enabled, only the scan area is sent to your own API provider.
 
-## Updating
-
-Upload a new `.html` file (any name) or a `.zip` of the site to the repo root (**Add file › Upload files**). It is put in place as `index.html` and GitHub Pages updates automatically.
-
 ---
 
 Developed by **Mostakim Alam**
