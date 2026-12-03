@@ -1,41 +1,41 @@
-# 📱 Number Scanner
-> **Made by Mostakim Alam**
+# Number Scanner
 
-A web-based OCR app that scans Bangladeshi mobile numbers from paper, screens or photos, using your phone's camera or an image from the gallery, and copies them in one tap.
+A web app that reads Bangladeshi mobile numbers from paper, screens or photos with your phone's camera, and copies them in one tap.
 
-### 🔑 Key Features
-* **Auto-scan:** Watches the live camera feed and captures automatically as soon as the image is sharp (built-in blur detection). Manual mode with a shutter button is also available.
-* **Better focus:** Picks the phone's main camera lens, uses continuous autofocus and a ~2x zoom so you can hold the phone farther away. **Tap to focus** is supported.
-* **Lens switch (🔄):** If the picture looks blurry on your phone, tap to switch to another camera lens. Your choice is remembered.
-* **Offline OCR:** Tesseract.js reads numbers right in the browser, with no API key needed. Images are cleaned up (grayscale, contrast, upscaling) before reading for better accuracy.
-* **AI Vision fallback:** Works with any OpenAI-compatible API (Groq, OpenAI, local Ollama). If offline OCR finds nothing, AI reads the image, which helps with handwriting and blurry photos.
-* **Smart number detection:** Recognises `01712345678`, `01712-345678`, `017 1234 5678` and `+880…` formats.
-* **Gallery upload:** Scan any saved photo. Large images are resized automatically before processing.
-* **Auto-copy:** In auto mode, the first number found is copied to the clipboard.
-* **Battery-friendly:** The camera stops while showing results and when the tab is in the background.
+**Live:** https://mostakim99m.github.io/Number-Scanner/
 
-### 🚀 Usage
-1. Open the web app over **HTTPS** (e.g. GitHub Pages) and allow camera access.
-2. Hold the phone **20–30 cm** from the number and keep it steady. Auto mode scans by itself.
-3. If the preview is blurry, tap **🔄 Lens** to try another camera, or tap the screen to focus.
-4. Or tap **🖼️ Gallery** to scan a saved image.
-5. *(Optional)* Open ⚙️ Settings and enter an **API endpoint, key and model** for AI-powered reading.
+## Features
 
-### ⚙️ AI Settings
-| Field | Example |
-|---|---|
-| Endpoint | `https://api.groq.com/openai/v1/chat/completions` |
-| API Key | `gsk_…` (from console.groq.com/keys) |
-| Model | Any **vision-capable** model |
+- **Auto-scan:** watches the camera and captures as soon as the image is sharp (built-in blur check). A manual shutter mode is also available.
+- **Better focus:** uses the main lens, continuous autofocus and ~2× zoom; tap to focus; switch lens with 🔄 if the picture is blurry (your choice is remembered).
+- **Offline reading:** Tesseract.js runs in the browser, no API key needed. Images are cleaned up (grayscale, contrast, upscaling) first.
+- **AI fallback (optional):** any OpenAI-compatible vision API (Groq, OpenAI, local Ollama) reads handwriting and blurry photos when offline reading finds nothing.
+- **Smart detection:** recognises `01712345678`, `01712-345678`, `017 1234 5678` and `+880…`.
+- **Gallery upload**, **auto-copy** of the first number found, and battery-friendly camera handling.
 
-Without an API key the app still works fully offline with Tesseract.js.
+## How to use
 
-### 📝 Notes
-* Camera access only works on **HTTPS** or `localhost`. Opening the file directly may block the camera on some browsers.
-* Some browsers (especially iOS Safari) may block **auto-copy** without a tap. The app tells you when this happens, and you can use the **Copy** button instead.
-* Handwritten numbers are read much more accurately with AI enabled.
+1. Open the live link (HTTPS is required for the camera) and allow camera access.
+2. Hold the phone 20–30 cm from the number and keep it steady; auto mode scans by itself.
+3. Blurry? Tap 🔄 to try another lens, or tap the screen to focus. Or tap 🖼️ to scan a saved photo.
+4. Optional: in ⚙️ Settings, enter an API endpoint, key and a vision-capable model for AI reading, e.g. endpoint `https://api.groq.com/openai/v1/chat/completions`.
 
-### 🔒 Privacy
-* Images are never stored.
-* With AI enabled, only the scan area is sent to **your own** API provider.
-* The API key is saved only in your browser (localStorage).
+Some browsers (especially iOS Safari) block auto-copy without a tap; use the **Copy** button then.
+
+## Privacy
+
+- Images are never stored.
+- With AI on, only the scan area is sent, and only to **your own** API provider.
+- The API key stays in your browser (localStorage).
+
+## Related
+
+Android app with ML Kit, call / SMS / WhatsApp and bKash / Nagad shortcuts: `number-scanner-apk` (private).
+
+## বাংলায় সংক্ষেপে
+
+ক্যামেরা বা ছবি থেকে বাংলাদেশি মোবাইল নম্বর পড়ে এক চাপে কপি করার ওয়েব অ্যাপ। ইন্টারনেট ছাড়াই চলে; হাতের লেখার জন্য চাইলে নিজের AI API key দেওয়া যায়। উপরের লাইভ লিংক খুলে ক্যামেরার অনুমতি দিন, নম্বরের দিকে ধরুন।
+
+---
+
+Made by **Mostakim Alam**
