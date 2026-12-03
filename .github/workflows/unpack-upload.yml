@@ -1,0 +1,54 @@
+# Upload the updated app to the repo root (Add file > Upload files) and this puts it in place:
+#   - a .zip  -> its index.html (and the files next to it) replace the site files
+#   - a single .html file with another name -> becomes index.html
+# The site on GitHub Pages then updates by itself.
+name: Unpack upload
+
+on:
+  push:
+    branches: [main]
+    paths: ["*.zip", "*.html"]
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Put the uploaded files in place
+        id: put
+        run: |
+          shopt -s nullglob
+          changed=false
+          for z in *.zip; do
+            rm -rf /tmp/unz && mkdir /tmp/unz && unzip -q -o "$z" -d /tmp/unz
+            idx=$(find /tmp/unz -name index.html -not -path '*/__MACOSX/*' | awk '{ print length, $0 }' | sort -n | head -1 | cut -d' ' -f2-)
+            [ -z "$idx" ] && idx=$(find /tmp/unz -maxdepth 3 -name '*.html' -not -path '*/__MACOSX/*' | head -1)
+            if [ -z "$idx" ]; then echo "::error::$z has no .html file"; exit 1; fi
+            src=$(dirname "$idx")
+            rm -rf "$src/.github" "$src/.git" "$src/README.md" "$src/docs"
+            cp -a "$src/." .
+            [ "$(basename "$idx")" != index.html ] && mv -f "$(basename "$idx")" index.html
+            git rm -q "$z"; changed=true
+          done
+          for h in *.html; do
+            [ "$h" = index.html ] && continue
+            mv -f "$h" index.html; changed=true
+          done
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          [ "$changed" = true ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Put uploaded files in place"
+          git push
+
+      - name: Rebuild GitHub Pages
+        if: steps.put.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages not enabled yet"
